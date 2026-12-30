@@ -21,9 +21,9 @@ pipeline {
         stage('Prepare Environment') {
             steps {
         withCredentials([
-            file(credentialsId: 'food-v1-backend-env',
+            file(credentialsId: 'v1-backend-env',
                  variable: 'V1_ENV'),
-            file(credentialsId: 'food-v2-backend-env',
+            file(credentialsId: 'v2-backend-env',
                  variable: 'V2_ENV')
         ]) {
             sh '''

@@ -1,0 +1,42 @@
+services:
+  backend-v1:
+    build:
+      context: ./v1/backend
+    env_file:
+      - ./v1/backend/.env
+    environment:
+      - APP_VERSION=${APP_VERSION:-v1}
+      - PORT=3000
+    profiles: ["v1"]
+
+  frontend-v1:
+    build:
+      context: ./v1/frontend
+      args:
+        VITE_API_BASE_URL: /api
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend-v1
+    profiles: ["v1"]
+
+  backend-v2:
+    build:
+      context: ./v2/backend
+    env_file:
+      - ./v2/backend/.env
+    environment:
+      - APP_VERSION=${APP_VERSION:-v2}
+      - PORT=3000
+    profiles: ["v2"]
+
+  frontend-v2:
+    build:
+      context: ./v2/frontend
+      args:
+        VITE_API_BASE_URL: /api
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend-v2
+    profiles: ["v2"]

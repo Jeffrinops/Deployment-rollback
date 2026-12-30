@@ -20,28 +20,18 @@ pipeline {
 
         stage('Prepare Environment') {
             steps {
-                script {
-                    if (params.VERSION == 'v1') {
-                        withCredentials([
-                            file(credentialsId: 'food-v1-backend-env',
-                                 variable: 'V1_ENV')
-                        ]) {
-                            sh '''
-                                cp "$V1_ENV" v1/backend/.env
-                            '''
-                        }
-                    } else {
-                        withCredentials([
-                            file(credentialsId: 'food-v2-backend-env',
-                                 variable: 'V2_ENV')
-                        ]) {
-                            sh '''
-                                cp "$V2_ENV" v2/backend/.env
-                            '''
-                        }
-                    }
-                }
-            }
+        withCredentials([
+            file(credentialsId: 'food-v1-backend-env',
+                 variable: 'V1_ENV'),
+            file(credentialsId: 'food-v2-backend-env',
+                 variable: 'V2_ENV')
+        ]) {
+            sh '''
+                cp "$V1_ENV" v1/backend/.env
+                cp "$V2_ENV" v2/backend/.env
+            '''
+        }
+    }
         }
 
         stage('Deploy') {

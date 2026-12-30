@@ -27,7 +27,7 @@ echo
 if [[ "$VERSION" == "v2" ]]; then
     echo "Running functional smoke test..."
 
-    if ./scripts/smoke-test.sh; then
+    if bash scripts/smoke-test.sh; then
         echo "Deployment v2 PASSED"
         exit 0
     else

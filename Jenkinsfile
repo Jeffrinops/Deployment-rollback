@@ -64,7 +64,11 @@ pipeline {
         }
 
         always {
-            echo "Pipeline execution finished."
+            sh '''
+        rm -f v1/backend/.env
+        rm -f v2/backend/.env
+    '''
+    echo "Temporary environment files cleaned."
         }
     }
 }

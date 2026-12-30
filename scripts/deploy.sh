@@ -9,9 +9,9 @@ fi
 
 echo "Deploying $VERSION..."
 
-sudo docker compose --profile v1 --profile v2 down
+docker compose --profile v1 --profile v2 down
 
-sudo docker compose --profile "$VERSION" up --build -d
+docker compose --profile "$VERSION" up --build -d
 
 sleep 5
 
@@ -34,9 +34,9 @@ if [[ "$VERSION" == "v2" ]]; then
         echo "Deployment v2 FAILED"
         echo "Rolling back to v1..."
 
-        sudo docker compose --profile v1 --profile v2 down
+        docker compose --profile v1 --profile v2 down
 
-        sudo docker compose --profile v1 up --build -d
+        docker compose --profile v1 up --build -d
 
         sleep 5
 

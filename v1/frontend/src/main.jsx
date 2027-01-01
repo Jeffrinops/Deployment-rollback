@@ -49,7 +49,7 @@ function App() {
       <main className="confirmation-page">
         <div className="confirmation-card">
           <div className="check">✓</div>
-          <p className="eyebrow">ORDER CONFIRMED</p>
+          <p className="eyebrow">ORDER CONFIRMED !</p>
           <h1>Thanks for your order!</h1>
           <p>Your food is being prepared.</p>
           <div className="order-meta"><span>{confirmation.id}</span><strong>₹{confirmation.subtotal}</strong></div>
